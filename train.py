@@ -1,5 +1,6 @@
 """
-SIH26038: Training & Calibration Script for HybridDRCoralNet (`train.py`).
+Training & Calibration Script for HybridDRCoralNet (`train.py`).
+Department of Computer Science and Engineering, Lovely Professional University, Punjab, India.
 
 Supports two workflows using the exact architecture and Ben Graham preprocessing
 from `app.py`:
@@ -446,7 +447,7 @@ def build_synthetic_tensors(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Train HybridDRCoralNet (SIH26038)")
+    parser = argparse.ArgumentParser(description="Train HybridDRCoralNet (DR Capstone)")
     parser.add_argument("--csv", type=str, default=None, help="Dataset CSV manifest")
     parser.add_argument("--img-dir", type=str, default=None, help="Directory with fundus images")
     parser.add_argument("--image-col", type=str, default="id_code")

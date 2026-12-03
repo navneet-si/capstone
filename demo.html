@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SIH26038 — Explainable Diabetic Retinopathy Screening</title>
+  <title>Explainable Diabetic Retinopathy Screening — LPU Capstone</title>
   <style>
     :root {
       --bg-canvas: #f3f6f8;
@@ -741,14 +741,14 @@
   <header class="site-header">
     <div class="header-inner">
       <div class="header-title-group">
-        <h1>SIH26038: Explainable Diabetic Retinopathy Screening</h1>
-        <p>Hybrid ConvNeXt-Tiny + Swin-Tiny-384 &bull; CORAL Ordinal Optimization &bull; Rural India PHC Edge Triage</p>
+        <h1>Explainable Diabetic Retinopathy Screening (Offline UI Preview)</h1>
+        <p>Hybrid ConvNeXt-Tiny + Swin-Tiny-384 &bull; CORAL Ordinal Optimization &bull; Dept. of CSE, Lovely Professional University, Punjab</p>
       </div>
       <div class="header-pills">
-        <span class="header-pill"><span class="status-dot" aria-hidden="true"></span>Screening Ready</span>
+        <span class="header-pill"><span class="status-dot" aria-hidden="true"></span>Client Preview Mode</span>
         <span class="header-pill tabular">Target APTOS QWK &ge; 0.935</span>
         <span class="header-pill">5-Stage ICDR (0–4)</span>
-        <span class="header-pill" id="headerModePill">Offline Edge: FP32</span>
+        <span class="header-pill" id="headerModePill">Simulated Profile: FP32</span>
       </div>
     </div>
   </header>
@@ -776,10 +776,10 @@
           </label>
         </div>
 
-        <!-- 4 Offline Retinal Presets -->
+        <!-- 5 Offline Retinal Presets (Grades 0-4) -->
         <div class="control-group">
           <span class="control-label">
-            <span>Offline Retinal Presets</span>
+            <span>Offline Retinal Presets (Grades 0–4)</span>
             <span class="control-hint">Canvas synthesized</span>
           </span>
           <div class="preset-grid" role="group" aria-label="Retinal Presets">
@@ -804,11 +804,18 @@
                 <span class="preset-desc">Moderate (HE/EX)</span>
               </span>
             </button>
-            <button type="button" class="preset-btn" data-preset="4" aria-pressed="false">
+            <button type="button" class="preset-btn" data-preset="3" aria-pressed="false">
+              <canvas class="preset-thumb" id="thumb3" width="64" height="64"></canvas>
+              <span class="preset-meta">
+                <span class="preset-grade">Grade 3</span>
+                <span class="preset-desc">Severe (4-2-1)</span>
+              </span>
+            </button>
+            <button type="button" class="preset-btn" data-preset="4" aria-pressed="false" style="grid-column: 1 / -1;">
               <canvas class="preset-thumb" id="thumb4" width="64" height="64"></canvas>
               <span class="preset-meta">
                 <span class="preset-grade">Grade 4</span>
-                <span class="preset-desc">Proliferative DR</span>
+                <span class="preset-desc">Proliferative DR (NVD / PRH)</span>
               </span>
             </button>
           </div>
@@ -939,28 +946,28 @@
         </div>
 
         <!-- Telemetry Strip -->
-        <section class="panel telemetry-section" aria-label="XAI and Edge Telemetry">
-          <h3>Quantitative XAI &amp; Edge Deployment Telemetry</h3>
+        <section class="panel telemetry-section" aria-label="Projected XAI and Edge Telemetry">
+          <h3>Projected Benchmark Targets &amp; Simulated Edge Telemetry <span style="font-weight:400;font-size:0.78rem;color:#64748b;">(Literature Targets — live PyTorch inference runs on localhost:7860)</span></h3>
           <div class="telemetry-grid">
             <div class="metric-tile">
-              <span class="metric-tile-label">IDRiD Lesion IoU</span>
+              <span class="metric-tile-label">Target IDRiD Lesion IoU</span>
               <span class="metric-tile-value tabular" id="metricIou">0.462</span>
-              <span class="metric-tile-sub" id="metricIouSub">Hybrid Fused Saliency</span>
+              <span class="metric-tile-sub" id="metricIouSub">Hybrid Fused Saliency (Target)</span>
             </div>
             <div class="metric-tile">
-              <span class="metric-tile-label">Pointing Game Hit-Rate</span>
+              <span class="metric-tile-label">Target Hit-Rate</span>
               <span class="metric-tile-value tabular" id="metricHit">89.4%</span>
-              <span class="metric-tile-sub">DR-positive mask overlap</span>
+              <span class="metric-tile-sub">DR-positive mask overlap (Target)</span>
             </div>
             <div class="metric-tile">
-              <span class="metric-tile-label">Inference Latency</span>
+              <span class="metric-tile-label">Est. Edge Latency</span>
               <span class="metric-tile-value tabular" id="metricLatency">42.8 ms</span>
-              <span class="metric-tile-sub" id="metricHardware">FP32 Workstation GPU</span>
+              <span class="metric-tile-sub" id="metricHardware">FP32 Workstation GPU (Est.)</span>
             </div>
             <div class="metric-tile">
-              <span class="metric-tile-label">Model Footprint / QWK</span>
+              <span class="metric-tile-label">Footprint / Target QWK</span>
               <span class="metric-tile-value tabular" id="metricSize">214 MB / 0.938</span>
-              <span class="metric-tile-sub" id="metricQuantSub">APTOS 5-fold benchmark</span>
+              <span class="metric-tile-sub" id="metricQuantSub">APTOS 5-fold target benchmark</span>
             </div>
           </div>
         </section>
@@ -968,12 +975,12 @@
     </section>
 
     <!-- Bottom Reference Tabs -->
-    <section class="panel" aria-label="SIH26038 Technical Reference">
+    <section class="panel" aria-label="Capstone Technical Reference">
       <div class="tabs-bar" role="tablist" aria-label="Project Documentation Tabs">
         <button type="button" class="tab-btn" role="tab" id="tab-arch" aria-controls="panel-arch" aria-selected="true">Methodology &amp; Pipeline</button>
-        <button type="button" class="tab-btn" role="tab" id="tab-data" aria-controls="panel-data" aria-selected="false">Datasets &amp; Benchmarks</button>
-        <button type="button" class="tab-btn" role="tab" id="tab-lit" aria-controls="panel-lit" aria-selected="false">Literature Review (2023–2026)</button>
-        <button type="button" class="tab-btn" role="tab" id="tab-team" aria-controls="panel-team" aria-selected="false">6-Member Team &amp; Milestones</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-data" aria-controls="panel-data" aria-selected="false">Datasets &amp; Target Benchmarks</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-lit" aria-controls="panel-lit" aria-selected="false">Literature Review</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-team" aria-controls="panel-team" aria-selected="false">LPU Team &amp; Milestones</button>
       </div>
 
       <!-- Tab 1: Methodology -->
@@ -1028,15 +1035,16 @@
           </div>
         </div>
         <div class="table-scroll" style="margin-top: 14px;">
+          <p style="font-size:0.8rem;color:#475569;margin:0 0 8px 0;"><strong>Note:</strong> Values below represent <em>target evaluation benchmarks</em> to be populated during Phase 2 GPU training on Kaggle/Colab. Current live PyTorch checkpoint (<code>hybrid_coral_synthetic.pt</code>) is calibrated on synthetic fundus images for pipeline verification.</p>
           <table class="data-table">
             <thead>
               <tr>
                 <th>Configuration / Precision</th>
                 <th>APTOS 5-Fold QWK (Target)</th>
-                <th>Messidor-2 Zero-Shot QWK</th>
-                <th>IDRiD XAI Hit-Rate</th>
-                <th>Model Size</th>
-                <th>Edge Latency</th>
+                <th>Messidor-2 Zero-Shot (Target)</th>
+                <th>IDRiD XAI Hit-Rate (Target)</th>
+                <th>Est. Model Size</th>
+                <th>Est. Edge Latency</th>
               </tr>
             </thead>
             <tbody>
@@ -1089,7 +1097,7 @@
             <p>Pure CNNs excel at sub-10px microaneurysm edges via inductive locality bias, whereas Swin/ViT backbones model global retinal quadrant symmetry needed for Severe NPDR (4-2-1 rule). Fusing local ConvNeXt maps with Swin global tokens bridges both clinical scales.</p>
           </div>
           <div class="ref-card">
-            <h4>Key Gaps Addressed by SIH26038</h4>
+            <h4>Key Gaps Addressed by Our Capstone</h4>
             <ul>
               <li><strong>Unverified Saliency:</strong> Most papers show 3–5 cherry-picked Grad-CAM plots without pixel IoU or Hit-Rate against IDRiD masks.</li>
               <li><strong>Rural Domain Shift:</strong> Few pipelines benchmark 5-level defocus blur, cataract illumination haze, and JPEG sensor noise alongside INT8 clinic deployment.</li>
@@ -1098,47 +1106,47 @@
         </div>
       </div>
 
-      <!-- Tab 4: 6-Member Team & Milestones -->
+      <!-- Tab 4: LPU Team & Milestones -->
       <div id="panel-team" class="tab-panel" role="tabpanel" aria-labelledby="tab-team">
         <div class="table-scroll">
           <table class="data-table">
             <thead>
               <tr>
-                <th>Team Member</th>
-                <th>Assigned Role</th>
-                <th>Core Technical Deliverables &amp; In-Between Tasks</th>
+                <th>Team Member (LPU, Punjab)</th>
+                <th>Email &amp; Role</th>
+                <th>Core Technical Deliverables</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Member 1</strong></td>
-                <td>Data Engineering &amp; Augmentation Lead</td>
-                <td>Circular crop (<code>gray &gt; 7</code>), Ben Graham normalization, patient-grouped 5-fold CSVs, HDF5/WebDataset caching, Albumentations, IDRiD mask coordinate alignment.</td>
+                <td><strong>Prakhar Mishra</strong></td>
+                <td><code>prakharm1903@gmail.com</code><br/>Data Engineering &amp; Augmentation</td>
+                <td>Circular crop (<code>gray &gt; 7</code>), Ben Graham normalization, patient-grouped 5-fold CSVs, HDF5/WebDataset caching, IDRiD mask coordinate alignment.</td>
               </tr>
               <tr>
-                <td><strong>Member 2</strong></td>
-                <td>CNN-Transformer Hybrid Architecture Lead</td>
-                <td><code>timm</code> ConvNeXt/EfficientNetV2 &amp; Swin-Tiny/Base baselines, EyePACS pre-training, Hybrid local-global fusion, APTOS fine-tuning, ONNX-clean forward pass.</td>
+                <td><strong>Jatin Goyal</strong></td>
+                <td><code>jatingoyal0662@gmail.com</code><br/>Hybrid Architecture Lead</td>
+                <td><code>timm</code> ConvNeXt-Tiny &amp; Swin-Tiny baselines, EyePACS pre-training, Hybrid local-global fusion, APTOS fine-tuning, ONNX-clean forward pass.</td>
               </tr>
               <tr>
-                <td><strong>Member 3</strong></td>
-                <td>Ordinal Optimization &amp; Training Lead</td>
-                <td>PyTorch Lightning trainer, flat softmax baseline (~0.91–0.92 QWK), CORAL/CORN ordinal heads, imbalance handling, Nelder-Mead/Powell QWK threshold tuning, statistical tests.</td>
+                <td><strong>Utkarsh Raj</strong></td>
+                <td><code>utkarshumang111@gmail.com</code><br/>Ordinal Optimization Lead</td>
+                <td>Flat softmax vs. regression vs. CORAL/CORN ordinal heads, imbalance handling, Nelder-Mead/Powell QWK threshold tuning, statistical tests.</td>
               </tr>
               <tr>
-                <td><strong>Member 4</strong></td>
-                <td>Explainable AI &amp; Clinical Validation Lead</td>
-                <td>Captum/Torch-CAM hooks, Grad-CAM/Score-CAM + ViT Attention Rollout fusion, quantitative IoU &amp; DR-positive Hit-Rate evaluation against IDRiD masks.</td>
+                <td><strong>Jitesh Singh</strong></td>
+                <td><code>jiteshsingh4305@gmail.com</code><br/>Explainable AI &amp; Validation</td>
+                <td>Grad-CAM / Score-CAM + ViT Attention Rollout fusion, quantitative IoU &amp; DR-positive Hit-Rate evaluation against IDRiD masks.</td>
               </tr>
               <tr>
-                <td><strong>Member 5</strong></td>
-                <td>Robustness, Generalization &amp; MLOps Lead</td>
-                <td>W&amp;B tracking, zero-shot Messidor-2/IDRiD evaluation, 5-level rural degradation suite (blur, cataract haze, sensor noise/JPEG), IEEE LaTeX coordination.</td>
+                <td><strong>Navneet Singh</strong></td>
+                <td><code>navneet04080@gmail.com</code><br/>Robustness &amp; IEEE Lead</td>
+                <td>Zero-shot Messidor-2/IDRiD evaluation, 5-level rural degradation suite (blur, cataract haze, sensor noise/JPEG), IEEE LaTeX manuscript coordination.</td>
               </tr>
               <tr>
-                <td><strong>Member 6</strong></td>
-                <td>Edge Quantization &amp; Screening Pipeline Lead</td>
-                <td>ONNX export, FP16/INT8 post-training quantization calibration, latency/MB/QWK benchmarking, offline rural clinic triage UI.</td>
+                <td><strong>Badal Rawat</strong></td>
+                <td><code>badalrawat911@gmail.com</code><br/>Edge Quantization &amp; UI</td>
+                <td>ONNX export, FP16/INT8 post-training quantization calibration, latency/MB/QWK benchmarking, offline clinic triage UI.</td>
               </tr>
             </tbody>
           </table>
@@ -1404,6 +1412,33 @@
           lesions.push({ x: exCenter[0], y: exCenter[1], type: "EX", label: "Hard Exudates", r: 26 * s, weight: 0.95 });
         }
 
+        if (grade >= 3) {
+          // Extensive 4-quadrant hemorrhages & Cotton Wool Spot (Severe NPDR 4-2-1)
+          const sevHe = [
+            [cx - 64 * s, cy - 48 * s, 11 * s, 6 * s],
+            [cx + 104 * s, cy + 78 * s, 10 * s, 6 * s],
+            [cx - 88 * s, cy + 46 * s, 9 * s, 5 * s],
+            [cx + 38 * s, cy - 96 * s, 10 * s, 6 * s]
+          ];
+          sevHe.forEach(([x, y, rx, ry], i) => {
+            targetCtx.fillStyle = "rgba(78, 9, 13, 0.92)";
+            targetCtx.beginPath();
+            targetCtx.ellipse(x, y, rx, ry, rand() * Math.PI, 0, Math.PI * 2);
+            targetCtx.fill();
+            if (i < 2) {
+              lesions.push({ x, y, type: "HE", label: "Quadrant Hemorrhage", r: 24 * s, weight: 0.92 });
+            }
+          });
+
+          // Cotton Wool Spot (Soft Exudate)
+          const cws = [cx - 12 * s, cy - 92 * s];
+          targetCtx.fillStyle = "rgba(241, 245, 249, 0.72)";
+          targetCtx.beginPath();
+          targetCtx.ellipse(cws[0], cws[1], 13 * s, 9 * s, -0.3, 0, Math.PI * 2);
+          targetCtx.fill();
+          lesions.push({ x: cws[0], y: cws[1], type: "SE", label: "Cotton Wool Spot", r: 22 * s, weight: 0.84 });
+        }
+
         if (grade >= 4) {
           // Neovascularization tufts on/around optic disc (NVD) & temporal NVE
           const nvd = [odX + 8 * s, odY - 12 * s];
@@ -1431,14 +1466,6 @@
           targetCtx.ellipse(prh[0], prh[1], 24 * s, 13 * s, 0.25, 0, Math.PI * 2);
           targetCtx.fill();
           lesions.push({ x: prh[0], y: prh[1], type: "PRH", label: "Preretinal Hemorrhage", r: 30 * s, weight: 0.96 });
-
-          // Cotton Wool Spot (Soft Exudate)
-          const cws = [cx - 12 * s, cy - 92 * s];
-          targetCtx.fillStyle = "rgba(241, 245, 249, 0.72)";
-          targetCtx.beginPath();
-          targetCtx.ellipse(cws[0], cws[1], 13 * s, 9 * s, -0.3, 0, Math.PI * 2);
-          targetCtx.fill();
-          lesions.push({ x: cws[0], y: cws[1], type: "SE", label: "Cotton Wool Spot", r: 22 * s, weight: 0.78 });
         }
 
         targetCtx.restore();
@@ -1866,7 +1893,7 @@
       }
 
       // Initialize Preset Thumbnails
-      [0, 1, 2, 4].forEach((g) => {
+      [0, 1, 2, 3, 4].forEach((g) => {
         const thumb = document.getElementById(`thumb${g}`);
         if (thumb) {
           renderSyntheticFundus(thumb.getContext("2d"), thumb.width, thumb.height, g);
@@ -1973,7 +2000,7 @@
       document.getElementById("downloadSnapBtn").addEventListener("click", () => {
         const link = document.createElement("a");
         const tag = state.mode === "preset" ? `grade_${state.presetGrade}` : "uploaded";
-        link.download = `sih26038_${tag}_${state.prep}_${state.xai}.png`;
+        link.download = `dr_capstone_${tag}_${state.prep}_${state.xai}.png`;
         link.href = mainCanvas.toDataURL("image/png");
         link.click();
       });

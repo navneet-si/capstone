@@ -1,4 +1,4 @@
-# SIH26038 Project Workflow & Current System State
+# Capstone Project Workflow & Current System State
 
 **Title:** Explainable Diabetic Retinopathy Grading via Hybrid CNN-Transformer & Ordinal Optimization  
 **Clinical Task:** 5-stage International Clinical Diabetic Retinopathy (ICDR) severity grading (`Grade 0` to `Grade 4`) with explainable lesion localization (Grad-CAM) and rural primary health centre (PHC) triage guidance.

@@ -1,6 +1,7 @@
 """
-SIH26038: Explainable Diabetic Retinopathy Grading via Hybrid CNN-Transformer & Ordinal Optimization
+Explainable Diabetic Retinopathy Grading via Hybrid CNN-Transformer & Ordinal Optimization
 Deliverable A — Clean, runnable Gradio + PyTorch prototype (`app.py`).
+Department of Computer Science and Engineering, Lovely Professional University, Punjab, India.
 
 Features:
 - Automatic device selection (`cuda` when available, else `cpu`).
@@ -41,7 +42,7 @@ import torch.nn.functional as F
 from PIL import Image
 
 logging.basicConfig(level=logging.INFO, format="[%(levelname)s] %(message)s")
-logger = logging.getLogger("sih26038_app")
+logger = logging.getLogger("dr_capstone_app")
 
 # ---------------------------------------------------------------------------
 # Configuration & Constants
@@ -517,6 +518,23 @@ def generate_demo_fundus(grade: int, size: int = 512) -> Image.Image:
             ly = int(mac_y + rng.integers(-70, 70))
             cv2.circle(img, (lx, ly), int(rng.integers(2, 5)), (248, 224, 118), -1)
 
+    if grade >= 3:
+        # Extensive 4-quadrant intraretinal hemorrhages & cotton wool spots (Severe NPDR)
+        for _ in range(8):
+            lx = int(cx + rng.integers(-130, 130))
+            ly = int(cy + rng.integers(-130, 130))
+            cv2.ellipse(
+                img, (lx, ly), (int(rng.integers(6, 12)), int(rng.integers(5, 9))),
+                float(rng.uniform(0, 180)), 0, 360, (78, 10, 14), -1
+            )
+        for _ in range(3):
+            lx = int(cx + rng.integers(-110, 110))
+            ly = int(cy + rng.integers(-110, 110))
+            cv2.ellipse(
+                img, (lx, ly), (int(rng.integers(9, 14)), int(rng.integers(6, 10))),
+                float(rng.uniform(0, 180)), 0, 360, (238, 242, 246), -1
+            )
+
     if grade >= 4:
         # Neovascularization tufts near optic disc + preretinal hemorrhage
         for _ in range(14):
@@ -646,37 +664,54 @@ def predict_fundus(
 # Reference Documentation Markdown for Gradio UI Tab
 # ---------------------------------------------------------------------------
 PROJECT_REFERENCE_MD = """
-### SIH26038 — Project Architecture, Datasets & 6-Member Team Plan
+### Capstone Project — Architecture, Datasets & Team Plan
 
+**Institution:** Department of Computer Science and Engineering, Lovely Professional University, Punjab, India  
 **Objective:** 5-stage ICDR Diabetic Retinopathy severity grading (Grades `0–4`) targeting **QWK >= 0.935** on APTOS 2019, paired with zero-shot external generalization (Messidor-2, IDRiD), rural degradation robustness, quantitative lesion-level XAI (IoU & Pointing Game Hit-Rate on IDRiD masks), and FP32/FP16/INT8 edge quantization for offline primary health centres.
+
+> **Current Model Weights Note:** The loaded checkpoint (`hybrid_coral_synthetic.pt`) is calibrated on synthetic fundus images to verify the end-to-end inference, Ben Graham preprocessing, CORAL ordinal head, and Grad-CAM pipeline. Real clinical GPU training on APTOS 2019 / EyePACS / IDRiD is the next phase.
 
 #### Datasets & High-Throughput Preprocessing
 - **Core Datasets:** APTOS 2019 (3,662 images, 5-fold benchmark), EyePACS (~88,702 images, pre-cropped/unified archive for pre-training with strict patient-grouped splits), IDRiD (516 grading + 81 pixel-level MA/HE/EX/SE lesion masks), Messidor-2 (1,748 adjudicated external validation images).
 - **Supplementary Datasets:** OIA-DDR, FGADR, e-ophtha, DIARETDB1, BRSET, DeepDRiD, Paraguay DR-FID, and Mendeley 13-Class Retinal dataset.
 - **Cleaning & Speed Rules:** Filter unreadable, pitch-black (`< 8` mean intensity), overexposed (`> 245`), and duplicate hash frames; resize to `384x384` BEFORE Gaussian blur; apply Ben Graham normalization (`4*I - 4*GaussianBlur(I, sigma=size/30) + 128`) and circular masking (`0.48 * size`); cache via HDF5/WebDataset + `ProcessPoolExecutor`.
 
-#### 6-Member Team Roles & Milestones (M1–M4)
-| Member | Role | Core Responsibilities & In-Between Tasks |
+#### Team Members (Lovely Professional University, Punjab) & Responsibilities
+| Team Member | Email | Core Focus & Milestones (M1–M4) |
 |---|---|---|
-| **Member 1** | Data Engineering & Augmentation Lead | Circular crop, Ben Graham normalization, patient-grouped 5-fold CSVs, HDF5/WebDataset caching, Albumentations, IDRiD mask alignment. |
-| **Member 2** | CNN-Transformer Hybrid Architecture Lead | `timm` CNN (`convnext_tiny` / `tf_efficientnetv2_s`) & Swin (`swin_tiny_patch4_window12_384`) baselines, EyePACS pre-training, hybrid fusion, ONNX-clean forward pass. |
-| **Member 3** | Ordinal Optimization & Training Lead | PyTorch Lightning trainer, flat softmax baseline (~0.91–0.92 QWK), CORAL/CORN heads, class imbalance handling, Nelder-Mead/Powell threshold tuning, significance tests. |
-| **Member 4** | Explainable AI & Clinical Validation Lead | Captum/Torch-CAM hooks, Grad-CAM/Score-CAM + ViT Attention Rollout fusion, quantitative IoU & DR-positive Hit-Rate evaluation against IDRiD masks. |
-| **Member 5** | Robustness, Generalization & MLOps Lead | W&B tracking, zero-shot Messidor-2/IDRiD evaluation, 5-level rural degradation suite (blur, uneven illumination/haze, sensor noise/JPEG), IEEE LaTeX coordination. |
-| **Member 6** | Edge Quantization & Screening Pipeline Lead | ONNX export, FP16/INT8 PTQ calibration, latency/MB/QWK benchmarking, offline clinic triage UI. |
+| **Prakhar Mishra** | `prakharm1903@gmail.com` | Data Engineering, Ben Graham Normalization, Patient-Grouped Splits & IDRiD Mask Alignment |
+| **Jatin Goyal** | `jatingoyal0662@gmail.com` | Hybrid CNN-Transformer Backbone (`convnext_tiny` + `swin_tiny`) & EyePACS Pre-training |
+| **Utkarsh Raj** | `utkarshumang111@gmail.com` | CORAL / CORN Ordinal Optimization, Class Imbalance Handling & QWK Threshold Tuning |
+| **Jitesh Singh** | `jiteshsingh4305@gmail.com` | Explainable AI (Grad-CAM + Attention Rollout) & Quantitative IDRiD IoU / Hit-Rate Validation |
+| **Navneet Singh** | `navneet04080@gmail.com` | Zero-Shot Messidor-2/IDRiD Evaluation, Rural Degradation Suite & IEEE Paper Coordination |
+| **Badal Rawat** | `badalrawat911@gmail.com` | ONNX Export, FP16/INT8 Quantization Benchmarking & Offline Clinic Triage UI |
 
-- **Milestones:** **M1** Data & Cleaning Pipeline -> **M2** Baselines & EyePACS Pre-training -> **M3** Hybrid + CORAL + XAI Quantitative Validation -> **M4** Rural Degradation, Edge Quantization & 3-Paper Submission (Literature Review, Experimental Research Paper, Final Capstone Report).
+- **Milestones:** **M1** Data & Cleaning Pipeline -> **M2** Baselines & EyePACS Pre-training -> **M3** Hybrid + CORAL + XAI Quantitative Validation -> **M4** Rural Degradation, Edge Quantization & IEEE Paper Submission.
 """
 
 
 def _prepare_demo_example_paths() -> List[List[Any]]:
-    """Save synthetic retinal preset images to a temp folder for Gradio Examples compatibility."""
-    preset_dir = tempfile.mkdtemp(prefix="sih26038_presets_")
+    """Use saved `sample_images/` (Grades 0–4) when available, else generate synthetic presets."""
+    sample_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sample_images")
+    sample_files = [
+        (0, "grade_0_normal.png"),
+        (1, "grade_1_mild_npdr.png"),
+        (2, "grade_2_moderate_npdr.png"),
+        (3, "grade_3_severe_npdr.png"),
+        (4, "grade_4_proliferative_dr.png"),
+    ]
     examples: List[List[Any]] = []
-    for grade in (0, 1, 2, 4):
-        path = os.path.join(preset_dir, f"synthetic_grade_{grade}.png")
-        generate_demo_fundus(grade).save(path, format="PNG")
-        examples.append([path, 0.45, 0.15])
+    preset_dir: Optional[str] = None
+    for grade, fname in sample_files:
+        fpath = os.path.join(sample_dir, fname)
+        if os.path.isfile(fpath):
+            examples.append([fpath, 0.45, 0.15])
+        else:
+            if preset_dir is None:
+                preset_dir = tempfile.mkdtemp(prefix="dr_capstone_presets_")
+            fallback_path = os.path.join(preset_dir, f"synthetic_grade_{grade}.png")
+            generate_demo_fundus(grade).save(fallback_path, format="PNG")
+            examples.append([fallback_path, 0.45, 0.15])
     return examples
 
 
@@ -684,14 +719,14 @@ def build_demo() -> gr.Blocks:
     """Construct the Gradio interactive screening prototype."""
     demo_presets = _prepare_demo_example_paths()
 
-    with gr.Blocks(title="SIH26038 — Explainable Diabetic Retinopathy Screening") as demo:
+    with gr.Blocks(title="Explainable Diabetic Retinopathy Screening — LPU Capstone") as demo:
         gr.HTML(
             f"""
             <div style="padding:18px 22px;border-radius:14px;background:linear-gradient(135deg,#0d3b3e 0%,#0f766e 100%);color:#ffffff;margin-bottom:12px;box-shadow:0 6px 18px rgba(13,59,62,0.14);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
               <div>
-                <h2 style="margin:0 0 4px 0;font-size:21px;font-weight:700;letter-spacing:-0.01em;">SIH26038: Explainable Diabetic Retinopathy Screening</h2>
+                <h2 style="margin:0 0 4px 0;font-size:21px;font-weight:700;letter-spacing:-0.01em;">Explainable Diabetic Retinopathy Screening Prototype</h2>
                 <p style="margin:0;font-size:13px;color:rgba(255,255,255,0.88);">
-                  Hybrid ConvNeXt-Tiny + Swin-Tiny ({IMG_SIZE}&times;{IMG_SIZE}) &bull; CORAL Ordinal Optimization &bull; Ben Graham &amp; Grad-CAM XAI
+                  Hybrid ConvNeXt-Tiny + Swin-Tiny ({IMG_SIZE}&times;{IMG_SIZE}) &bull; CORAL Ordinal Optimization &bull; Lovely Professional University, Punjab
                 </p>
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -732,7 +767,7 @@ def build_demo() -> gr.Blocks:
                         gr.Examples(
                             examples=demo_presets,
                             inputs=[input_img, opacity_slider, thresh_slider],
-                            label="Sample Retinal Fundus Presets (Grades 0, 1, 2, 4)",
+                            label="Sample Retinal Fundus Presets (Grades 0, 1, 2, 3, 4)",
                         )
 
                     with gr.Column(scale=2):
@@ -783,7 +818,7 @@ def build_demo() -> gr.Blocks:
                     outputs=[prep_out, cam_out, report_out],
                 )
 
-            with gr.Tab("SIH26038 Architecture, Team & Benchmarks"):
+            with gr.Tab("Architecture, Team & Benchmarks"):
                 gr.Markdown(PROJECT_REFERENCE_MD)
 
     return demo
